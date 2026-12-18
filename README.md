@@ -36,4 +36,4 @@ The Robotika Lab Console, adapters, and cartridge scripts are released under the
 
 | Issue | Studio | Engine | Recommended GPU | License | Cloud Launch |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [Issue #039](https://robotikamagazine.com/issues/2026-12-04-molmo-3-3d-vision) | **Molmo3-4B · 3D Spatial Vision** | Python Direct | NVIDIA RTX 4090 or RTX 5090 (16 GB+ VRAM) | Apache-2.0 | Cartridge ready (`molmo-3-3d-vision`) |
+| [Issue #039](https://robotikamagazine.com/issues/2026-12-04-molmo-3-3d-vision) | **Molmo3-4B · 3D Spatial Vision** | Python Direct | NVIDIA RTX 4090 or RTX 5090 (16 GB+ VRAM) | Apache-2.0 | [Launch on RunPod →](https://console.runpod.io/deploy?template=pflmmyxnvm&type=gpu&ref=2zwqhnyf) |
