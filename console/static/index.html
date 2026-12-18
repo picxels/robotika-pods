@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robotika Lab Console</title>
+  <link rel="stylesheet" href="static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Masthead -->
+    <header class="masthead">
+      <div class="brand-group">
+        <img src="static/robotika-wordmark-dark.png" alt="ROBOTIKA" class="brand-wordmark" />
+        <div class="brand-divider"></div>
+        <span id="hdr-issue" class="issue-pill">LAB CONSOLE</span>
+        <span id="hdr-title" class="issue-title">Loading studio...</span>
+      </div>
+
+      <div class="header-tools">
+        <div id="hdr-status" class="hdr-pill">
+          <span id="hdr-dot" class="status-dot booting"></span>
+          <span id="hdr-status-text">CHECKING POD...</span>
+        </div>
+
+        <button type="button" id="btn-pod-reminder" class="hdr-pill warn">
+          POD ACTIVE · STOP WHEN DONE
+        </button>
+
+        <a id="btn-comfy-nodes" class="hdr-pill hidden" href="#" target="_blank" rel="noopener noreferrer">
+          COMFYUI NODES ↗
+        </a>
+
+        <button type="button" id="btn-theme-toggle" class="hdr-pill" title="Switch Darkroom / Gallery Print">
+          DARKROOM
+        </button>
+
+        <a id="btn-article-link" class="hdr-pill hidden" href="#" target="_blank" rel="noopener noreferrer">
+          READ ISSUE ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Dismissible Info / Reminder Banner -->
+    <div id="tip-banner" class="tip-banner hidden">
+      <span id="tip-banner-text"></span>
+      <button type="button" id="btn-tip-close">Dismiss</button>
+    </div>
+
+    <!-- Main 2-Pane Studio -->
+    <div class="studio-grid">
+      <!-- Left Dynamic Control Deck -->
+      <aside class="control-deck">
+        <div class="deck-scroll">
+          <div>
+            <div id="deck-backend" class="backend-tag">ROBOTIKA LAB ENGINE</div>
+            <p id="deck-summary" class="deck-summary">Loading cartridge specification...</p>
+          </div>
+
+          <div id="presets-wrap" class="hidden">
+            <div class="section-head">
+              <span>Try an Example (1 Click)</span>
+              <span>Magazine Presets</span>
+            </div>
+            <div id="preset-row" class="preset-row"></div>
+          </div>
+
+          <div id="primary-controls" class="controls-stack"></div>
+
+          <div id="adv-wrap" class="adv-wrap hidden">
+            <button type="button" id="btn-adv-toggle" class="adv-toggle">
+              <span>Fine-Tune Controls (Optional)</span>
+              <span id="adv-chevron">+</span>
+            </button>
+            <div id="advanced-controls" class="controls-stack hidden" style="margin-top: 12px;"></div>
+          </div>
+        </div>
+
+        <div class="run-bar">
+          <button type="button" id="btn-run" class="chamfer-btn" disabled>
+            <span id="btn-run-label">WAITING FOR SETUP...</span>
+          </button>
+          <div class="run-meta">
+            <span id="run-est">Checking GPU...</span>
+            <span id="run-vram">VRAM —</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Darkroom Output Stage -->
+      <main class="stage-pane">
+        <div class="stage-topbar">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="stage-label" style="text-transform:uppercase;letter-spacing:0.08em;">DARKROOM OUTPUT</span>
+            <span id="stage-metrics" class="stage-metrics-pill hidden"></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" id="btn-compare-toggle" class="hdr-pill hidden">COMPARE ORIGINAL</button>
+            <button type="button" id="btn-json-toggle" class="hdr-pill hidden">{ } JSON</button>
+            <a id="btn-download" class="hdr-pill hidden" download>↓ DOWNLOAD</a>
+          </div>
+        </div>
+
+        <div class="stage-center">
+          <!-- First-Boot Download Progress Card -->
+          <div id="boot-card" class="boot-card hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span class="issue-pill">FIRST-TIME POD SETUP</span>
+              <span id="boot-eta" style="font-family:var(--rk-font-mono);font-size:11px;color:var(--rk-muted);">~2 min</span>
+            </div>
+            <div>
+              <h2 id="boot-title" style="margin:0 0 6px;font-size:20px;">Preparing your studio...</h2>
+              <p style="margin:0;font-size:12.5px;line-height:1.5;color:var(--rk-muted);">
+                Downloading verified model weights onto your private GPU pod. This happens once when the pod boots — zero terminal commands required.
+              </p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="progress-track">
+                <div id="boot-bar" class="progress-fill caution-stripes" style="width: 10%;"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--rk-font-mono);font-size:11.5px;">
+                <span id="boot-msg">Starting setup...</span>
+                <span id="boot-pct" style="color:var(--rk-red);font-weight:700;">10%</span>
+              </div>
+            </div>
+            <div class="boot-steps">
+              <div id="bstep-1" class="boot-step active">1. Console Live</div>
+              <div id="bstep-2" class="boot-step">2. Pull Weights</div>
+              <div id="bstep-3" class="boot-step">3. Studio Ready</div>
+            </div>
+            <details>
+              <summary style="font-family:var(--rk-font-mono);font-size:11px;color:var(--rk-muted);cursor:pointer;">
+                Inspect setup log
+              </summary>
+              <pre id="boot-log" class="boot-log" style="margin-top:8px;">Waiting for log output...</pre>
+            </details>
+          </div>
+
+          <!-- Active Output Viewport -->
+          <div id="output-wrap" class="output-wrap">
+            <!-- Active Inference Progress -->
+            <div id="run-progress-wrap" class="hidden" style="display:flex;flex-direction:column;gap:6px;">
+              <div style="display:flex;justify-content:space-between;font-family:var(--rk-font-mono);font-size:11.5px;">
+                <span id="run-progress-msg">Running on GPU...</span>
+                <span id="run-progress-pct" style="color:var(--rk-red);font-weight:700;">0%</span>
+              </div>
+              <div class="progress-track" style="height:10px;">
+                <div id="run-progress-bar" class="progress-fill caution-stripes" style="width:0%;"></div>
+              </div>
+            </div>
+
+            <!-- Main Media Frame -->
+            <div id="stage-frame" class="stage-frame">
+              <div id="empty-state" class="empty-state">
+                <div class="empty-badge">READY FOR YOUR FIRST RUN</div>
+                <div style="font-size:15px;font-weight:600;color:var(--rk-text);">
+                  Pick an example on the left or upload your own file, then click Run.
+                </div>
+                <div style="font-size:12.5px;max-width:440px;line-height:1.5;">
+                  Every run stays private on your pod and appears in the session strip below so you can compare and download your results.
+                </div>
+              </div>
+              <div id="media-slot" class="hidden" style="width:100%;display:flex;justify-content:center;"></div>
+            </div>
+
+            <!-- Output Readout & Optional JSON -->
+            <div id="caption-box" class="stage-caption-box hidden">
+              <p id="stage-summary" class="stage-summary"></p>
+              <p id="stage-tip" class="stage-tip hidden"></p>
+            </div>
+            <pre id="json-box" class="json-box hidden"></pre>
+          </div>
+        </div>
+
+        <!-- Session History Filmstrip -->
+        <div class="history-strip">
+          <div class="history-pills">
+            <span style="font-family:var(--rk-font-mono);font-size:11px;text-transform:uppercase;color:var(--rk-subtle);flex-shrink:0;">
+              Session Runs:
+            </span>
+            <div id="history-list" style="display:flex;gap:8px;">
+              <span style="font-family:var(--rk-font-mono);font-size:11px;color:var(--rk-subtle);">None yet</span>
+            </div>
+          </div>
+          <a id="btn-zip" href="api/outputs.zip" class="hdr-pill hidden" download>
+            EXPORT ALL (.ZIP)
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="static/app.js"></script>
+</body>
+</html>
